@@ -59,7 +59,7 @@ python3 tools/prepare_matte.py /path/to/model_fp16.onnx scenes
 | 样片深度 | [ONNX Community · model.onnx](https://huggingface.co/onnx-community/depth-anything-v2-small/tree/main/onnx) | `afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c` |
 | 样片主体蒙版 | [BiRefNet Lite · model_fp16.onnx](https://huggingface.co/onnx-community/BiRefNet_lite/tree/main/onnx) | `d39b897ceb16ae654c1731f3dba0cf9b368d9cae74b5a57459b455cc8bfec402` |
 
-仓库只包含前两项。量化深度模型按字节分成 `models/depth-v2.aa` 和 `models/depth-v2.ab` 两段，依次拼接后为 27,258,801 字节。测试会校验拼接结果。请保留静态服务器对 `.mjs` 和 `.wasm` 的正确 MIME 类型。
+仓库只包含前两项。量化深度模型分为 `models/depth-v2.01.bin` 至 `models/depth-v2.08.bin`，每段单独用 gzip 无损压缩。Worker 使用浏览器的 `DecompressionStream` 读取，按序写入 27,258,801 字节的缓冲区。推理引擎 `vendor/ort-simd.bin` 同样经过 gzip 压缩，解压后直接传给 ONNX Runtime。测试会校验模型与引擎的 SHA-256。服务器应以 JavaScript 类型提供 `.mjs`，按普通二进制文件提供 `.bin`。
 
 ## 验证清单
 

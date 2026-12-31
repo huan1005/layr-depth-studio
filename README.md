@@ -28,7 +28,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ### 模型与隐私
 
-- **用户图片** 在本机解码，最长边上限 2304 px。深度估计在独立线程内运行，使用 [Depth Anything V2 Small](https://github.com/DepthAnything/Depth-Anything-V2) 的 [8 位量化 ONNX 权重](https://huggingface.co/onnx-community/depth-anything-v2-small) 和 [ONNX Runtime Web](https://github.com/microsoft/onnxruntime/tree/v1.22.0)。首次导入按需读取约 38 MB 的模型和运行时，耗时随设备与网络而变。
+- **用户图片** 在本机解码，最长边上限 2304 px。深度估计在独立线程内运行，使用 [Depth Anything V2 Small](https://github.com/DepthAnything/Depth-Anything-V2) 的 [8 位量化 ONNX 权重](https://huggingface.co/onnx-community/depth-anything-v2-small) 和 [ONNX Runtime Web](https://github.com/microsoft/onnxruntime/tree/v1.22.0)。首次导入按需读取约 25 MB 的模型和运行时，耗时随设备与网络而变。
 - **内置样片** 预先使用 FP32 权重做多尺度、水平翻转融合。首张「星环彼岸」还使用 [BiRefNet Lite](https://github.com/ZhengPeng7/BiRefNet) 前景蒙版和一张单独补绘的背景。其他场景从相邻较远的区域延展颜色。所有镜头移动和视图切换均实时渲染。
 - **头部追踪** 需要浏览器授权相机。使用 [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) 定位人脸中心的移动量，不做身份识别，不使用麦克风。关闭追踪、切换场景、切到后台或离开页面会释放视频流。导出内容不含相机影像。
 - **数据边界** 页面只请求应用自身的静态文件。导入的图片、工作中的深度图及相机帧保留在设备内，刷新页面会清空已导入的场景。只有内置场景提供演示链接。链接仅包含场景标识和镜头参数。
@@ -65,7 +65,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 node --test tests/*.test.mjs
 ```
 
-重新生成独立 HTML 时才需要安装开发依赖。输出的 `LAYR.html` 含模型与全部资源，约 55 MiB，可以拷贝到演示电脑。
+重新生成独立 HTML 时才需要安装开发依赖。输出的 `LAYR.html` 含模型与全部资源，约 37 MiB，可以拷贝到演示电脑。
 
 ```sh
 npm ci
@@ -76,7 +76,7 @@ npm run standalone
 
 ### GitHub Pages
 
-静态入口放在仓库根目录。将 Pages 设为从 `main` 的 `/ (root)` 发布即可，保留 `.nojekyll` 和两个模型分片。部署生效后的入口如下。
+静态入口放在仓库根目录。将 Pages 设为从 `main` 的 `/ (root)` 发布即可，保留 `.nojekyll` 、完整的 `models` 和 `vendor` 目录。部署生效后的入口如下。
 
 - [打开工作台](https://huan1005.github.io/layr-depth-studio/)
 - [播放星环彼岸的 22 秒演示](https://huan1005.github.io/layr-depth-studio/#scene=orbit&view=demo&path=orbit)

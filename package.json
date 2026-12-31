@@ -1,0 +1,20 @@
+{
+  "name": "layr-depth-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "层映 LAYR · 浏览器里的相对深度估计、三维点云与空间运镜实验室",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "test": "node --test tests/*.test.mjs",
+    "standalone": "node tools/standalone.mjs . LAYR.html",
+    "icons": "node tools/icons.mjs node_modules/lucide-static/icons"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "lucide-static": "1.98.0"
+  }
+}
