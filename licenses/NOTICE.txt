@@ -1,0 +1,33 @@
+LAYR | Third-party components
+
+Depth Anything V2 Small · Apache 2.0 · see apache-2.txt
+Project: https://github.com/DepthAnything/Depth-Anything-V2
+Weights: https://huggingface.co/onnx-community/depth-anything-v2-small
+The model_quantized.onnx file was split into two byte ranges for static hosting.
+No change to its graph. Reassembled in the browser before inference.
+
+YuNet · MIT · see yunet.txt
+https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+
+ONNX Runtime Web 1.22.0 · MIT
+https://github.com/microsoft/onnxruntime/tree/v1.22.0
+See onnxruntime.txt and onnxruntime-notices.txt.
+
+Mediabunny 1.66.8 · Mozilla Public License 2.0 · see mediabunny.txt
+Copyright (c) 2026-present, Vanilagy and contributors
+Corresponding source: https://www.npmjs.com/package/mediabunny/v/1.66.8
+https://github.com/Vanilagy/mediabunny
+
+Lucide · ISC / MIT, including Feather-derived icons · see lucide.txt
+https://lucide.dev/
+The studio ships a subset of the SVG symbols.
+
+Space Grotesk · SIL Open Font License · see space-grotesk.txt
+https://github.com/floriankarsten/space-grotesk
+IBM Plex Mono · SIL Open Font License · see ibm-plex-mono.txt
+https://github.com/IBM/plex
+
+The sample images were created for LAYR with generative image tools.
+The optional astronaut mask was prepared offline using BiRefNet Lite.
+https://github.com/ZhengPeng7/BiRefNet
+This application does not distribute BiRefNet weights.
